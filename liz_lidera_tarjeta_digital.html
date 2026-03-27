@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIZ LIDERA | Estratega de Negocios</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #111111;
+    --gold: #C9A84C;
+    --gold-light: #E8C878;
+    --white: #F5F0E8;
+    --gray: #888888;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: var(--black);
+    font-family: 'Archivo', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  .card {
+    min-height: 100vh;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER BAND */
+  .header-band {
+    background: var(--gold);
+    height: 4px;
+    width: 100%;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    position: relative;
+    padding: 40px 32px 0;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 140px;
+    color: rgba(201,168,76,0.04);
+    letter-spacing: -4px;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .brand-tag span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .brand-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .profile-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 0;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .photo-frame {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .photo-frame img {
+    width: 90px;
+    height: 110px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(135deg, var(--gold), transparent 60%);
+    z-index: -1;
+  }
+
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(to top, var(--black), transparent);
+    pointer-events: none;
+  }
+
+  /* Placeholder when no photo */
+  .photo-placeholder {
+    width: 90px;
+    height: 110px;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .name-block {
+    flex: 1;
+    padding-bottom: 8px;
+  }
+
+  .name-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    display: block;
+  }
+
+  .name-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--gold);
+    display: block;
+  }
+
+  .name-real {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 32px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-icon {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ROLE SECTION */
+  .role-section {
+    padding: 0 32px;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .role-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .role-title {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* TAGLINE */
+  .tagline-block {
+    margin: 24px 32px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.05);
+    animation: fadeUp 0.7s ease 0.35s both;
+  }
+
+  .tagline-text {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.85);
+    font-style: italic;
+  }
+
+  .tagline-author {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* SERVICES PILLS */
+  .services-section {
+    padding: 0 32px;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+
+  .services-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+
+  .pill:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .pill.featured {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    margin: 32px 32px 16px;
+    animation: fadeUp 0.7s ease 0.5s both;
+  }
+
+  .cta-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: #25D366;
+    color: #000;
+    text-decoration: none;
+    padding: 18px 24px;
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .whatsapp-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .whatsapp-btn:hover::before {
+    transform: translateX(0);
+  }
+
+  .whatsapp-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+
+  .whatsapp-btn .btn-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .whatsapp-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .btn-arrow {
+    font-size: 20px;
+    font-weight: 300;
+  }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    margin-top: auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.7s ease 0.6s both;
+  }
+
+  .bottom-philosophy {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .bottom-location {
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* CORNER DECORATION */
+  .corner-tl, .corner-br {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .corner-tl {
+    top: 0; left: 0;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    opacity: 0.3;
+  }
+
+  .corner-br {
+    bottom: 0; right: 0;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    opacity: 0.3;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PHOTO UPLOAD HELPER (only shown when no real photo) */
+  .photo-note {
+    display: none;
+    font-size: 10px;
+    color: var(--gray);
+    text-align: center;
+    padding: 4px 32px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  /* SEPARATOR LINE DECORATION */
+  .section-number {
+    position: absolute;
+    right: 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="corner-tl"></div>
+<div class="corner-br"></div>
+
+<div class="card">
+
+  <div class="header-band"></div>
+
+  <div class="hero">
+    <div class="hero-bg-text">LIDERA</div>
+
+    <div class="brand-tag">
+      <span>Estratega de Negocios</span>
+    </div>
+
+    <div class="profile-row">
+      <div class="photo-frame">
+        <!--
+          INSTRUCCION: Reemplaza "TU_FOTO_AQUI.jpg" con la URL de tu foto.
+          Opciones:
+          1. Sube la foto a Google Drive y usa el enlace directo.
+          2. Sube la foto a tu perfil de Canva y usa el enlace.
+          3. Cualquier URL publica de tu imagen.
+          Ejemplo: <img src="https://drive.google.com/uc?id=TU_ID" alt="Liz Landeta">
+        -->
+        <div class="photo-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Tu foto aqui</span>
+        </div>
+        <!-- Descomentar y editar cuando tengas la URL de la foto:
+        <img src="URL_DE_TU_FOTO" alt="Liz Landeta - LIZ LIDERA">
+        -->
+      </div>
+
+      <div class="name-block">
+        <span class="name-main">LIZ</span>
+        <span class="name-sub">LIDERA</span>
+        <span class="name-real">Liz Landeta</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-icon"></div></div>
+
+  <div class="role-section">
+    <div class="role-label">Mi rol</div>
+    <div class="role-title">Mentora de Negocios<br>y Control Financiero</div>
+  </div>
+
+  <div class="tagline-block">
+    <div class="tagline-text">
+      "Transformo emprendimientos caoticos en empresas rentables y sistematizadas. Hablo desde la trinchera, no desde la teoria."
+    </div>
+    <span class="tagline-author">Agradecida constante. Inconforme permanente.</span>
+  </div>
+
+  <div class="services-section">
+    <div class="services-label">En que te ayudo</div>
+    <div class="pills">
+      <span class="pill featured">LA CLAVE</span>
+      <span class="pill">Control Financiero</span>
+      <span class="pill">Estructura de Negocio</span>
+      <span class="pill">Ventas</span>
+      <span class="pill">Mentalidad de Dueno</span>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-label">Hablemos ahora</div>
+    <!--
+      INSTRUCCION: Reemplaza 573001234567 con tu numero de WhatsApp real.
+      Formato: codigo de pais + numero sin espacios ni guiones.
+      Colombia: 57 + tu numero de 10 digitos
+      Ejemplo: 573151234567
+    -->
+    <a href="https://wa.me/573001234567?text=Hola%20Liz%2C%20vi%20tu%20tarjeta%20digital%20y%20quiero%20saber%20mas%20sobre%20tus%20servicios"
+       class="whatsapp-btn"
+       target="_blank"
+       rel="noopener">
+      <div class="btn-left">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Escribeme por WhatsApp
+      </div>
+      <span class="btn-arrow">&#8599;</span>
+    </a>
+  </div>
+
+  <div class="bottom-bar">
+    <span class="bottom-philosophy">Estructura. Rentabilidad. Liderazgo.</span>
+    <span class="bottom-location">Tunja, Colombia</span>
+  </div>
+
+</div>
+
+</body>
+</html>
